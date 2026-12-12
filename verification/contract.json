@@ -1,0 +1,8 @@
+{
+  "scope": "按索引和 from/size 查询 Elasticsearch，读取 hits.hits 中的文档 ID。只支持 match_all，不返回完整文档。调用方管理已连通的套接字及超时。仅本地 HTTP/1.1 模拟，要求 Content-Length，正文上限 1 MiB。无 TLS 或真实服务验证。",
+  "domain": "0 到 7 条文档与结果上限交叉。",
+  "mutant": [
+    "    match hits.val { Arr a => { if a.count > limit { return false; } }, _ => { return false; } }",
+    "    match hits.val { Arr a => { if a.count >= limit { return false; } }, _ => { return false; } }"
+  ]
+}
