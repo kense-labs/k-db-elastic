@@ -1,0 +1,10 @@
+package {
+    name = "db_elastic"
+    version = "0.1.0"
+    license = "MIT"
+}
+dependencies {}
+dev_dependencies {}
+build { entry = "db_elastic.k" output = "build" }
+test { directory = "tests" }
+verification { directory = "verification" }
